@@ -2,8 +2,8 @@
 
 Two animated, single-page invitations:
 
-- **Engagement invitation** (`index.html`): an interactive envelope, a short story, background music, a scroll cue and a Google Maps link.
-- **Wedding invitation** (`wedding.html`): an envelope with a wax seal, a Ganesha blessing, an animated *saat phere* illustration, a photo gallery, a live countdown, the wedding schedule, the venue with a map and an "Add to calendar" button.
+- **Engagement invitation** (`engagement.html`): an interactive envelope, a short story, background music, a scroll cue and a Google Maps link.
+- **Wedding invitation** (`index.html`): an envelope with a wax seal, a Ganesha blessing, an animated *saat phere* illustration, a photo gallery, a live countdown, the wedding schedule, the venue with a map and an "Add to calendar" button.
 
 Neither page has a build step or server code, so both can be hosted on any static host (Vercel, Netlify, GitHub Pages).
 
@@ -12,16 +12,17 @@ Neither page has a build step or server code, so both can be hosted on any stati
 
 | File | What it is |
 |------|------------|
-| `index.html` | The engagement invitation. The envelope, the story, the illustration and the music are all inside this one file (about 1.1 MB). |
-| `wedding.html` | The wedding invitation (about 70 KB). All details are in one settings block near the bottom. |
+| `engagement.html` | The engagement invitation. The envelope, the story, the illustration and the music are all inside this one file (about 1.1 MB). |
+| `index.html` | The wedding invitation (about 70 KB). All details are in one settings block near the bottom. |
 | `photos/` | Photos shown in the wedding page gallery (`1.jpg` to `4.jpg`). |
 | `wedding.backup.html` | An older copy of the wedding page, kept for reference. It is not linked from anywhere. |
-| `vercel.json` | Tells Vercel to open the wedding page at the main address. |
 | `og-image.png` | The preview picture WhatsApp shows when the engagement link is shared (1200 × 630). This file is not in the repository yet, so add it before deploying. |
 
-All files must sit at the top level of the site, next to each other, with `photos/` as a folder beside `wedding.html`.
+All files must sit at the top level of the site, next to each other, with `photos/` as a folder beside `index.html`.
 
-# Engagement invitation (`index.html`)
+Hosts open `index.html` at the main address, so the wedding page is what guests see first. The engagement page is at `/engagement.html`.
+
+# Engagement invitation (`engagement.html`)
 
 ## How the experience works
 
@@ -43,7 +44,7 @@ All files must sit at the top level of the site, next to each other, with `photo
 
 ## Changing the details
 
-Open `index.html` in any text editor and search for the text below.
+Open `engagement.html` in any text editor and search for the text below.
 
 | To change | Search for |
 |-----------|------------|
@@ -82,7 +83,7 @@ The music is stored in the page as `var B64='…'`, an MP3 encoded as text.
 
 The track loops while the guest stays on the page.
 
-# Wedding invitation (`wedding.html`)
+# Wedding invitation (`index.html`)
 
 ## How the experience works
 
@@ -100,7 +101,7 @@ Guests who have turned on "reduce motion" on their device see the page without t
 
 ## Changing the details
 
-Open `wedding.html` and search for `EDIT HERE`. Everything a guest reads comes from the `CONFIG` block there, so you rarely need to touch anything else.
+Open `index.html` and search for `EDIT HERE`. Everything a guest reads comes from the `CONFIG` block there, so you rarely need to touch anything else.
 
 | Setting | What it controls |
 |---------|------------------|
@@ -144,15 +145,15 @@ The wedding page has a title and description for link previews but no preview pi
 ## Deploying
 
 **Vercel**
-1. Put `index.html`, `wedding.html`, `vercel.json`, `og-image.png` and the `photos/` folder in one folder.
+1. Put `index.html`, `engagement.html`, `og-image.png` and the `photos/` folder in one folder.
 2. Upload the folder to your Vercel project (or drag it into a new project on vercel.com).
 3. Open the live link on your phone and on a laptop and test it.
 
-**Which page opens first:** `vercel.json` tells Vercel to show the wedding page at the main address (`/`). The engagement page is still available at `/index.html`. To make the engagement page the main page again, delete `vercel.json`.
+**Which page opens first:** every host opens `index.html` at the main address, which is now the wedding page. To make the engagement page the main page again, swap the two file names back.
 
-**Netlify and GitHub Pages** ignore `vercel.json` and always open `index.html` first. On those hosts, rename `index.html` to `engagement.html` and `wedding.html` to `index.html` to make the wedding page the main page.
+**Netlify and GitHub Pages** work the same way: upload everything at the top level.
 
-If your web address changes, update the `og:image` line near the top of `index.html` so it points to the new address of `og-image.png` (it must be a full `https://` address).
+If your web address changes, update the `og:image` line near the top of `engagement.html` so it points to the new address of `og-image.png` (it must be a full `https://` address).
 
 ## Sharing on WhatsApp
 
